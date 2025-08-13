@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kozhikode Theatres</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:0}
+header{background:#333;color:#fff;padding:10px;text-align:center}
+input{width:90%;padding:8px;margin:10px 0;font-size:16px}
+.card{border:1px solid #ccc;padding:10px;margin:10px;border-radius:6px}
+.name{font-weight:bold;font-size:16px}
+.location{font-size:14px;color:#555}
+.actions a{display:inline-block;margin:5px 5px 0 0;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:14px}
+.map{background:#4CAF50;color:#fff}
+.book{background:#2196F3;color:#fff}
+.badge{display:inline-block;margin-top:6px;padding:2px 6px;font-size:12px;border:1px solid #999;border-radius:4px;color:#555}
+</style>
+</head>
+<body>
+<header><h2>Kozhikode Theatres</h2>
+<input id="q" type="search" placeholder="Search..."></header>
+<div id="list"></div>
+<script>
+const theatres=[
+{name:"Cinepolis Gokulam Galleria Mall",location:"Arayidathupalam, Kozhikode",bookingUrl:""},
+{name:"Miraj Cinemas",location:"Opp. Mofussil Bus Stand, Calicut, Kozhikode",bookingUrl:""},
+{name:"ARC Rose Cine Palace Triple Beam 3D",location:"Agastiamuzhi, Mukkam",bookingUrl:""},
+{name:"Magic Frames Cinemas 4K Dolby Atmos",location:"Wayanad Road, Kunnamangalam",bookingUrl:""},
+{name:"Mallika Plex Dolby Atmos",location:"Near Feroke Old Bridge, Calicut 673631",bookingUrl:""},
+{name:"Crown Theatre Dolby Atmos",location:"Town Hall Road, Calicut 673004",bookingUrl:""},
+{name:"Pee Cee Talkies 4K Atmos",location:"Mukkam",bookingUrl:""},
+{name:"Surabhi Cinemas 4K Dolby Atmos",location:"Surabhi Mall, Kozhikode",bookingUrl:""},
+{name:"ARC Abhilash Cinemas 4K",location:"Mukkam",bookingUrl:""},
+{name:"Magic Frames Radha 4K 3D Dolby 7.1",location:"SM Street, Calicut",bookingUrl:""},
+{name:"Magic Frames Apsara 70MM 4K Dolby Atmos",location:"Railway Station Link Road, Calicut",bookingUrl:""},
+{name:"ARC Coronation 4K 3D Dolby Atmos",location:"Calicut",bookingUrl:""},
+{name:"Kairali Sree Theater",location:"Kozhikode",bookingUrl:""},
+{name:"Regal Theatre",location:"Kozhikode",bookingUrl:""}
+];
+function mapsLink(n,l){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+" "+l);}
+function render(list){
+document.getElementById("list").innerHTML=list.map(t=>`<div class="card">
+<div class="name">${t.name}</div>
+<div class="location">${t.location}</div>
+<div class="actions">
+<a class="map" href="${mapsLink(t.name,t.location)}" target="_blank">Open in Maps</a>
+<a class="book" href="${t.bookingUrl||'#'}" target="_blank" ${t.bookingUrl?"":'style="opacity:.5;pointer-events:none"'}>Check Showtimes</a>
+</div>
+${t.bookingUrl?"":'<div class="badge">Booking link pending</div>'}
+</div>`).join('');
+}
+render(theatres);
+document.getElementById("q").addEventListener("input",e=>{
+const s=e.target.value.toLowerCase();
+render(theatres.filter(t=>t.name.toLowerCase().includes(s)||t.location.toLowerCase().includes(s)));
+});
+</script>
+</body>
+</html>
